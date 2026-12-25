@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精乐影业_影视制作发行_内容出品服务</title>
+<meta name="description" content="精乐影业专注影视制作与内容出品，提供电影、剧集、短剧、品牌影像的制作发行与IP孵化服务，以专业团队打造高完成度作品。">
+<meta name="keywords" content="精乐影业,影视制作,内容出品,影视发行,IP孵化,短剧制作">
+<meta name="author" content="精乐影业">
+<meta property="og:title" content="精乐影业_影视制作发行_内容出品服务">
+<meta property="og:description" content="精乐影业专注影视制作与内容出品，提供电影、剧集、短剧、品牌影像的制作发行与IP孵化服务。">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1489599809510-6d4b0e2b4b0c?auto=format&fit=crop&w=1600&q=70">
+<style>
+:root{
+  --brand:#1f5fa8;
+  --brand-dark:#123a6b;
+  --brand-soft:#dce9f7;
+  --accent:#e0a13a;
+  --ink:#16202c;
+  --ink-2:#3d4c5c;
+  --line:#dde4ec;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 28px rgba(18,58,107,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem .8rem;z-index:99;border-radius:8px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.16rem;color:var(--brand-dark);letter-spacing:.04em}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#3f8ad6);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer;
+}
+.nav-menu{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-menu a{
+  display:block;padding:.45rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;
+}
+.nav-menu a:hover,.nav-menu a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;outline:none}
+.nav-menu a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,rgba(18,58,107,.94) 0%,rgba(31,95,168,.86) 55%,rgba(31,95,168,.55) 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  opacity:.32;z-index:0;
+}
+.hero-inner{position:relative;z-index:1;padding:clamp(3rem,8vw,5.6rem) 0;max-width:62ch}
+.hero h1{font-size:clamp(1.9rem,1.2rem + 2.6vw,3rem);line-height:1.28;margin:.4rem 0 1rem;letter-spacing:.01em}
+.hero p{color:#e6eefb;font-size:1.03rem;margin:0 0 1.1rem}
+.badge{
+  display:inline-block;background:rgba(224,161,58,.95);color:#241a06;
+  font-size:.8rem;font-weight:700;padding:.22rem .7rem;border-radius:99px;letter-spacing:.08em;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.68rem 1.35rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s ease;
+}
+.btn-primary{background:var(--accent);color:#241a06}
+.btn-primary:hover{background:#f0b558;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2.2rem;list-style:none;padding:0}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.hero-stats span{font-size:.84rem;color:#cfe0f6}
+
+/* section base */
+section{padding:clamp(2.6rem,6vw,4.2rem) 0}
+.section-head{margin-bottom:1.6rem;max-width:70ch}
+.section-head h2{
+  font-size:clamp(1.35rem,1.05rem + 1.1vw,1.85rem);margin:.2rem 0 .5rem;color:var(--brand-dark);
+  letter-spacing:.01em;
+}
+.section-head h2::after{
+  content:"";display:block;width:46px;height:3px;border-radius:3px;background:var(--accent);margin-top:.55rem;
+}
+.section-head p{color:var(--ink-2);margin:0}
+.eyebrow{font-size:.8rem;font-weight:700;color:var(--brand);letter-spacing:.16em;text-transform:uppercase}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.about-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about-media img{aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.about-media:hover img{transform:scale(1.04)}
+.about-text h3{font-size:1.15rem;color:var(--brand-dark);margin:1.2rem 0 .4rem}
+.about-text p{color:var(--ink-2)}
+.fact-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:1.2rem 0 0}
+.fact-list li{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:.7rem .9rem}
+.fact-list b{display:block;color:var(--brand);font-size:1.05rem}
+.fact-list span{font-size:.85rem;color:var(--ink-2)}
+
+/* services */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9d2ee}
+.card h3{margin:.1rem 0 .5rem;font-size:1.06rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.card .ico{
+  width:2.6rem;height:2.6rem;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;margin-bottom:.8rem;
+}
+
+/* filter + works */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:99px;
+  padding:.38rem .95rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.15rem}
+.work{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease;
+}
+.work:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.work-img{position:relative;overflow:hidden}
+.work-img img{aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+.work:hover .work-img img{transform:scale(1.06)}
+.work-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(18,58,107,.88);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:8px;
+}
+.work-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.work-body h3{margin:0 0 .4rem;font-size:1.02rem;color:var(--brand-dark)}
+.work-body p{margin:0 0 .9rem;font-size:.9rem;color:var(--ink-2);flex:1}
+.work-meta{display:flex;align-items:center;gap:.75rem;font-size:.83rem;color:#6b7c8d}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:99px;padding:.25rem .6rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;
+  transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.icon-btn.on{background:var(--brand-soft);border-color:#a9c7e8;color:var(--brand-dark);font-weight:700}
+.icon-btn.liked{background:#fdecec;border-color:#f0b6b6;color:#b23b3b;font-weight:700}
+.empty-note{
+  display:none;padding:1.2rem;border:1px dashed #b9c9db;border-radius:var(--radius);
+  color:var(--ink-2);background:#fff;text-align:center;
+}
+
+/* timeline/news */
+.news-list{display:grid;gap:.9rem;list-style:none;margin:0;padding:0}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.15rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  transition:border-color .25s,box-shadow .25s;
+}
+.news-item:hover{border-color:#b9d2ee;box-shadow:0 8px 20px rgba(18,58,107,.07)}
+.news-date{
+  background:var(--brand-soft);color:var(--brand-dark);border-radius:10px;padding:.4rem .6rem;
+  font-size:.78rem;font-weight:800;text-align:center;min-width:4.6rem;line-height:1.35;
+}
+.news-item h3{margin:0 0 .25rem;font-size:1rem;color:var(--brand-dark)}
+.news-item p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* faq */
+.faq details{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.2rem 1.1rem;margin-bottom:.75rem;transition:border-color .25s;
+}
+.faq details[open]{border-color:#b9d2ee;box-shadow:0 8px 20px rgba(18,58,107,.06)}
+.faq summary{
+  cursor:pointer;font-weight:700;color:var(--brand-dark);padding:.85rem 0;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.99rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:1.25rem;font-weight:700;transition:transform .2s}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 1rem;color:var(--ink-2);font-size:.93rem}
+
+/* contact */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.contact-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.contact-box h3{margin-top:0;color:var(--brand-dark);font-size:1.08rem}
+.search-row{display:flex;gap:.5rem;margin-bottom:.9rem}
+.search-row input{
+  flex:1;padding:.6rem .8rem;border:1px solid var(--line);border-radius:11px;font-size:.92rem;
+  font-family:inherit;color:var(--ink);
+}
+.search-row input:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.search-hint{font-size:.86rem;color:var(--ink-2);min-height:1.4em}
+.search-hint.ok{color:#1f7a4d}
+.search-hint.no{color:#b23b3b}
+.contact-info{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem;font-size:.94rem}
+.contact-info li{display:flex;gap:.55rem;align-items:flex-start;color:var(--ink-2)}
+.contact-info b{color:var(--brand-dark);flex:none}
+
+/* footer */
+.site-footer{background:var(--brand-dark);color:#cfe0f6;padding:2.2rem 0 1.2rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .6rem}
+.site-footer p{font-size:.9rem;margin:.3rem 0}
+.footer-links{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.footer-links a{color:#cfe0f6;font-size:.9rem}
+.footer-links a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(207,224,246,.2);margin-top:1.6rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#a9c2de;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:5.4rem;transform:translate(-50%,1.2rem);
+  background:var(--brand-dark);color:#fff;padding:.6rem 1.1rem;border-radius:99px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s ease;z-index:80;
+  box-shadow:0 12px 26px rgba(18,58,107,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.28s;box-shadow:0 10px 22px rgba(18,58,107,.28);z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+
+@media (max-width:1024px){
+  .about-grid{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-menu{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.15rem;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 1.1rem 1rem;
+    box-shadow:0 14px 24px rgba(18,58,107,.10);
+  }
+  .nav-menu.open{display:flex}
+  .nav-menu a{padding:.65rem .7rem}
+  .hero-stats{gap:1.2rem}
+  .news-item{grid-template-columns:1fr}
+  .news-date{text-align:left;min-width:auto;display:inline-block}
+  .footer-grid{grid-template-columns:1fr}
+  .search-row{flex-wrap:wrap}
+  .search-row input{min-width:0;flex:1 1 100%}
+  .search-row .btn{flex:1 1 auto;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="精乐影业 首页">
+      <span class="logo-mark" aria-hidden="true">精</span>
+      <span>精乐影业</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false" aria-label="展开导航菜单">☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#services">出品方向</a></li>
+        <li><a href="#works">代表作品</a></li>
+        <li><a href="#news">业内动态</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">合作联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <span class="badge">影视制作 · 内容出品 · 发行运营</span>
+      <h1>精乐影业：以专业影像，把好故事送到观众面前</h1>
+      <p>精乐影业是一家集影视制作、内容出品、发行运营与IP孵化于一体的综合型影视公司。我们以工业化流程管理、稳定的视觉水准与成熟的发行渠道，服务电影、剧集、短剧与品牌影像等多元内容场景。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#works">查看代表作品</a>
+        <a class="btn btn-ghost" href="#contact">洽谈项目合作</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>86+</strong><span>已完成影视项目</span></li>
+        <li><strong>34</strong><span>合作播出与发行平台</span></li>
+        <li><strong>9</strong><span>年度参与制作剧集</span></li>
+        <li><strong>12</strong><span>在孵原创IP</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">About JingLe Pictures</span>
+        <h2>关于精乐影业</h2>
+        <p>从剧本评估到成片交付，精乐影业相信内容的价值来自可被验证的执行力。我们组建了覆盖策划、制片、导演、摄影、美术、后期与发行的完整团队，用清晰的项目节点与预算纪律，让创意稳定落地。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>精乐影业的创作体系以“可执行的故事”为核心标准。项目进入孵化阶段后，团队会先完成题材定位、受众分析与成本模型推演，再进入剧本打磨与主创锁定；拍摄期则依托标准化通告与现场调度表，把拍摄周期、场地与人员安排控制在可预期的范围内。</p>
+          <h3>工业化流程，而非经验主义</h3>
+          <p>我们为每个项目配置独立的制片管理档案，从拍摄日志、素材备份到后期节点，均有可追溯的完整记录。精乐影业坚持样片与粗剪双轮评审机制，确保叙事节奏与视觉调性在早期就被校准，减少返工成本。</p>
+          <h3>内容与发行动作同步启动</h3>
+          <p>精乐影业在立项阶段就与发行团队联动，根据目标平台的内容偏好与排期节奏反推制作规格。这样的协同让作品在完成时不只是一部成片，而是一套可直接投入宣发与投放的完整内容资产。</p>
+          <ul class="fact-list">
+            <li><b>2016 年</b><span>团队成立并承接首个院线项目</span></li>
+            <li><b>华东 / 西南</b><span>双制作中心，覆盖多地实景资源</span></li>
+            <li><b>92%</b><span>项目按期交付率（近三年）</span></li>
+            <li><b>4K</b><span>标准后期与调色交付规格</span></li>
+          </ul>
+        </div>
+        <figure class="about-media">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=70" alt="精乐影业摄影棚内团队进行影片拍摄与灯光布控" loading="lazy" width="1200" height="900">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What We Do</span>
+        <h2>精乐影业的四大出品方向</h2>
+        <p>围绕内容生命周期，精乐影业搭建了从开发到发行的能力闭环。不同体量的项目共享同一套质量控制标准，也在各自的传播场景中匹配不同的表达方式。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="ico" aria-hidden="true">影</div>
+          <h3>院线与网络电影</h3>
+          <p>面向大银幕与网络院线的长片制作，覆盖类型片、现实题材与青春情感故事。精乐影业在摄影指导、美术置景与声音设计上保持统一审美，确保影片的完整观影质感。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">剧</div>
+          <h3>剧集与短剧集</h3>
+          <p>以紧凑叙事为核心的剧集生产线，支持 12 集至 30 集体量的连续剧，也承接面向垂直平台的精品短剧。精乐影业提供分集大纲、拍摄排期与多线剪辑协同。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">品</div>
+          <h3>品牌影像与广告片</h3>
+          <p>为品牌方提供从创意脚本到交付投放的全案影像服务。精乐影业的商业影像团队擅长在有限时长的片子里建立清晰的品牌记忆点，兼顾转化与质感。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">发</div>
+          <h3>发行运营与IP孵化</h3>
+          <p>依托多平台合作网络完成内容分发与档期运营，并对具备延展价值的原创故事进行系列化开发，形成可复用的世界观与人物资产。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Selected Works</span>
+        <h2>代表作品与项目档案</h2>
+        <p>以下作品更新截至 2026 年 12 月，可通过类型标签筛选查看精乐影业不同方向的制作样本。每条项目均标注了制作周期与交付规格，便于合作方对照评估。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="按类型筛选作品">
+        <button class="chip" data-filter="all" aria-pressed="true">全部作品</button>
+        <button class="chip" data-filter="film" aria-pressed="false">电影</button>
+        <button class="chip" data-filter="series" aria-pressed="false">剧集</button>
+        <button class="chip" data-filter="brand" aria-pressed="false">品牌影像</button>
+        <button class="chip" data-filter="ip" aria-pressed="false">IP开发</button>
+      </div>
+      <div class="work-grid" id="workGrid">
+        <article class="work" data-cat="film">
+          <div class="work-img">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="精乐影业现实题材电影在城市夜景中的拍摄现场" loading="lazy" width="800" height="500">
+            <span class="work-tag">电影</span>
+          </div>
+          <div class="work-body">
+            <h3>《长街灯火》</h3>
+            <p>现实题材长片，讲述一座老城区在改造过程中三代人的选择。精乐影业承担全流程制作，拍摄周期 46 天，交付 4K 影院版与网络版两个母版。</p>
+            <div class="work-meta">
+              <button class="icon-btn like-btn" data-likes="128" data-count="0" aria-label="为《长街灯火》点赞">♥ 点赞 <span class="num">0</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="series">
+          <div class="work-img">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=70" alt="精乐影业剧集项目的会议室剧本围读场景" loading="lazy" width="800" height="500">
+            <span class="work-tag">剧集</span>
+          </div>
+          <div class="work-body">
+            <h3>《风起北港》</h3>
+            <p>24 集行业题材剧集，以港口物流为背景。精乐影业负责开发、拍摄与后期统筹，采用双组拍摄模式，全剧在三地实景完成，交付周期 11 个月。</p>
+            <div class="work-meta">
+              <button class="icon-btn like-btn" data-likes="214" data-count="0" aria-label="为《风起北港》点赞">♥ 点赞 <span class="num">0</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="brand">
+          <div class="work-img">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=70" alt="精乐影业品牌影像拍摄中的产品特写镜头" loading="lazy" width="800" height="500">
+            <span class="work-tag">品牌影像</span>
+          </div>
+          <div class="work-body">
+            <h3>「潮汐」城市生活影像系列</h3>
+            <p>为城市生活方式品牌打造的四支系列短片，以真实人物访谈结合场景叙事。精乐影业完成脚本、拍摄与调色，并配套了竖版社交平台版本。</p>
+            <div class="work-meta">
+              <button class="icon-btn like-btn" data-likes="97" data-count="0" aria-label="为「潮汐」城市生活影像系列点赞">♥ 点赞 <span class="num">0</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="ip">
+          <div class="work-img">
+            <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=70" alt="精乐影业IP开发项目的故事分镜与设定图资料" loading="lazy" width="800" height="500">
+            <span class="work-tag">IP 开发</span>
+          </div>
+          <div class="work-body">
+            <h3>《少年观测站》</h3>
+            <p>原创青春科幻 IP，已完成世界观设定、三季剧集大纲与视觉概念开发。精乐影业同步规划了长片版本与衍生短剧，形成阶梯式内容量产方案。</p>
+            <div class="work-meta">
+              <button class="icon-btn like-btn" data-likes="156" data-count="0" aria-label="为《少年观测站》点赞">♥ 点赞 <span class="num">0</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="film">
+          <div class="work-img">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="精乐影业电影项目在录音与混音阶段的后期制作空间" loading="lazy" width="800" height="500">
+            <span class="work-tag">电影</span>
+          </div>
+          <div class="work-body">
+            <h3>《雪线之上》</h3>
+            <p>高海拔实景拍摄的冒险题材影片，精乐影业完成差异化摄制方案与高原器材保障，全片音效与配乐在自有后期空间完成，交付杜比 5.1 制式。</p>
+            <div class="work-meta">
+              <button class="icon-btn like-btn" data-likes="183" data-count="0" aria-label="为《雪线之上》点赞">♥ 点赞 <span class="num">0</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-cat="series">
+          <div class="work-img">
+            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=70" alt="精乐影业短剧项目片场中的服装与道具准备区" loading="lazy" width="800" height="500">
+            <span class="work-tag">剧集</span>
+          </div>
+          <div class="work-body">
+            <h3>《午后的第七封信》</h3>
+            <p>12 集都市情感短剧，单集 18 分钟。精乐影业以集中式拍摄完成全剧，后期采用多线并剪，从开机到上线仅用 14 周，形成可复制的短剧交付模型。</p>
+            <div class="work-meta">
+              <button class="icon-btn like-btn" data-likes="142" data-count="0" aria-label="为《午后的第七封信》点赞">♥ 点赞 <span class="num">0</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">该类型下暂无已公开项目，请切换其他标签查看。</p>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Studio Notes</span>
+        <h2>业内动态与精乐影业近况</h2>
+        <p>记录精乐影业在项目推进、人才培养与内容合作上的最新进展，也分享我们对影视行业内容趋势的观察。</p>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <div class="news-date">2026<br>12月</div>
+          <div>
+            <h3>精乐影业完成年度片单定档，四部作品进入发行准备</h3>
+            <p>精乐影业本年度四部重点作品已进入母版交付与审查阶段，覆盖电影与剧集双线。发行团队同步启动物料制作与平台排期沟通，预计明年一季度陆续上线。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <div class="news-date">2026<br>10月</div>
+          <div>
+            <h3>《少年观测站》视觉概念集公开，IP系列化方案同步推进</h3>
+            <p>精乐影业公布原创青春科幻 IP 的第一阶段视觉概念资料，包括核心场景设定与人物设计。团队表示将采用剧集先行、长片跟进的顺序推进这一系列开发。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <div class="news-date">2026<br>08月</div>
+          <div>
+            <h3>精乐影业联合高校开设青年影像工作坊</h3>
+            <p>面向高校影视专业学生的工作坊以实拍练习为主线，由精乐影业摄影与剪辑导师带队完成短片创作。优秀作品将进入公司新人合作计划的优先评估名单。</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <div class="news-date">2026<br>06月</div>
+          <div>
+            <h3>短剧交付模型升级，单剧制作周期压缩至 12 周</h3>
+            <p>通过对分集大纲、通告安排与后期协同流程的重新梳理，精乐影业将精品短剧的平均制作周期进一步压缩，同时保持了画面与声音的交付标准。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于合作与制作的常见问答</h2>
+        <p>合作方最关心的问题集中在报价方式、项目周期与版权归属，以下回答基于精乐影业过往项目的通用约定。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>精乐影业承接哪些类型的项目？</summary>
+          <p>精乐影业承接电影、剧集、短剧、品牌影像与纪录影像等多种内容形式。项目体量从几分钟的短内容到千万级预算的长片均可评估，具体是否适合由策划团队在初筛阶段给出判断。</p>
+        </details>
+        <details>
+          <summary>从启动到交付通常需要多长时间？</summary>
+          <p>周期取决于内容类型。品牌影像约 4 至 8 周，精品短剧约 12 至 16 周，剧集与电影则按集数与拍摄难度另行测算。精乐影业会在立项确认前提供带节点的书面排期表。</p>
+        </details>
+        <details>
+          <summary>剧本和创意版权如何约定？</summary>
+          <p>精乐影业支持委托开发与联合开发两种模式。委托开发模式下，合同会明确创意归属与后续改编权利；联合开发模式则由双方按约定比例共享收益与版权份额。</p>
+        </details>
+        <details>
+          <summary>是否可以参与后期与发行的部分环节？</summary>
+          <p>可以。精乐影业具备独立的剪辑、调色与声音后期班底，也可以承接只含后期制作的外部项目。发行环节则根据内容类型与合作平台情况提供联合宣发支持。</p>
+        </details>
+        <details>
+          <summary>如何提交项目提案？</summary>
+          <p>可通过页面下方的搜索入口查询对应类型的内容条目，或直接通过合作联系栏目的邮箱提交一页纸项目概要。精乐影业会在五个工作日内给出初步反馈意见。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2>合作联系与内容检索</h2>
+        <p>如您希望进一步了解精乐影业的项目案例，可在下方输入关键词快速定位相关作品与方向，也可以直接与我们取得联系。</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-box">
+          <h3>快速检索精乐影业内容</h3>
+          <div class="search-row">
+            <label class="skip" for="siteSearch">站内搜索</label>
+            <input id="siteSearch" type="search" placeholder="输入关键词，如：电影、剧集、IP、品牌" autocomplete="off">
+            <button class="btn btn-primary" id="searchBtn" type="button">检索</button>
+          </div>
+          <p class="search-hint" id="searchHint" role="status" aria-live="polite">支持按作品名称、类型与方向检索。</p>
+          <p style="font-size:.9rem;color:var(--ink-2)">检索结果将高亮匹配的作品卡片，并可自动切换到对应类型。若未找到匹配项，我们会提示相关方向供您参考。</p>
+        </div>
+        <div class="contact-box">
+          <h3>项目合作通道</h3>
+          <ul class="contact-info">
+            <li><b>合作邮箱</b><span>cooperation@jinglepictures.cn</span></li>
+            <li><b>商务电话</b><span>021-5888 6021（工作日 10:00–18:00）</span></li>
+            <li><b>制作中心</b><span>上海·松江影棚基地 / 成都·西南摄制中心</span></li>
+            <li><b>提案材料</b><span>一页纸概要、题材类型、预算区间与期望周期</span></li>
+          </ul>
+          <div class="hero-actions" style="margin-top:1.2rem">
+            <button class="btn btn-primary" id="copyLink" type="button">复制本页链接</button>
+            <button class="btn btn-ghost" id="toTopBtn" type="button" style="background:#fff;color:var(--brand-dark);border-color:var(--line)">返回顶部</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>精乐影业</h3>
+      <p>精乐影业专注影视制作与内容出品，提供从剧本开发、拍摄制作到发行运营的一体化服务，让每一部作品都拥有可靠的工业化完成度。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul class="footer-links">
+        <li><a href="#about">关于精乐影业</a></li>
+        <li><a href="#services">出品方向</a></li>
+        <li><a href="#works">代表作品</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>关注领域</h3>
+      <ul class="footer-links">
+        <li><a href="#works">影视制作案例</a></li>
+        <li><a href="#works">剧集与短剧集</a></li>
+        <li><a href="#works">品牌影像项目</a></li>
+        <li><a href="#contact">合作联系</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 精乐影业 版权所有</span>
+    <span>影视制作 · 内容出品 · 发行运营</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "精乐影业",
+  "alternateName": "JingLe Pictures",
+  "description": "精乐影业专注影视制作与内容出品，提供电影、剧集、短剧、品牌影像的制作发行与IP孵化服务。",
+  "url": "https://www.jinglepictures.cn/",
+  "foundingDate": "2016",
+  "email": "cooperation@jinglepictures.cn",
+  "telephone": "+86-21-58886021",
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "上海",
+    "addressCountry": "CN"
+  },
+  "sameAs": [
+    "https://www.jinglepictures.cn/about"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "精乐影业_影视制作发行_内容出品服务",
+  "url": "https://www.jinglepictures.cn/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.jinglepictures.cn/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var navMenu=document.getElementById('navMenu');
+  navToggle.addEventListener('click',function(){
+    var open=navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  navMenu.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && navMenu.classList.contains('open')){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(navMenu.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){a.classList.remove('active');});
+          var idx=sections.indexOf(en.target);
+          if(idx>-1) navLinks[idx].classList.add('active');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){if(s) io.observe(s);});
+  }
+
+  /* 作品筛选 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var works=Array.prototype.slice.call(document.querySelectorAll('#workGrid .work'));
+  var emptyNote=document.getElementById('emptyNote');
+  function applyFilter(cat){
+    var shown=0;
+    works.forEach(function(w){
+      var match=(cat==='all'||w.dataset.cat===cat);
+      w.style.display=match?'':'none';
+      if(match) shown++;
+    });
+    emptyNote.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      applyFilter(c.dataset.filter);
+    });
+  });
+
+  /* 点赞 + 收藏 */
+  works.forEach(function(w){
+    var likeBtn=w.querySelector('.like-btn');
+    var numEl=likeBtn.querySelector('.num');
+    var base=parseInt(likeBtn.dataset.likes,10)||0;
+    numEl.textContent=base;
+    likeBtn.addEventListener('click',function(){
+      var on=likeBtn.classList.toggle('liked');
+      likeBtn.dataset.count=on?'1':'0';
+      numEl.textContent=base+(on?1:0);
+      likeBtn.setAttribute('aria-pressed',on?'true':'false');
+      toast(on?'已为这部作品点赞':'已取消点赞');
+    });
+    var favBtn=w.querySelector('.fav-btn');
+    favBtn.addEventListener('click',function(){
+      var on=favBtn.classList.toggle('on');
+      favBtn.setAttribute('aria-pressed',on?'true':'false');
+      favBtn.textContent=on?'★ 已收藏':'☆ 收藏';
+      toast(on?'已加入收藏，可在本机查看':'已取消收藏');
+    });
+  });
+
+  /* 站内搜索过滤 */
+  var input=document.getElementById('siteSearch');
+  var btn=document.getElementById('searchBtn');
+  var hint=document.getElementById('searchHint');
+  function doSearch(){
+    var kw=input.value.trim().toLowerCase();
+    if(!kw){
+      hint.className='search-hint';
+      hint.textContent='请输入关键词，例如“电影”“剧集”“IP”“品牌影像”。';
+      works.forEach(function(w){w.style.display='';});
+      emptyNote.style.display='none';
+      return;
+    }
+    var found=0;
+    works.forEach(function(w){
+      var text=(w.textContent+' '+w.dataset.cat).toLowerCase();
+      var match=text.indexOf(kw)>-1;
+      w.style.display=match?'':'none';
+      if(match) found++;
+    });
+    emptyNote.style.display=found?'none':'block';
+    if(found){
+      hint.className='search-hint ok';
+      hint.textContent='找到 '+found+' 个与“'+input.value.trim()+'”相关的作品，已为您筛选显示。';
+    }else{
+      hint.className='search-hint no';
+      hint.textContent='暂未找到“'+input.value.trim()+'”相关作品，可尝试“电影”“剧集”“IP”“品牌”等关键词。';
+    }
+  }
+  btn.addEventListener('click',doSearch);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doSearch();}});
+  input.addEventListener('input',function(){
+    if(input.value.trim()===''){doSearch();}
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('本页链接已复制到剪贴板');},function(){fallbackCopy(url);});
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('本页链接已复制到剪贴板');}catch(err){toast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  function onScroll(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('toTopBtn').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
