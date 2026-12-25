@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妈妈的户_家庭账户管理_妈妈的户管家服务</title>
+<meta name="description" content="妈妈的户，专注家庭账户管理与家庭财务规划，帮助妈妈们理清收支、记录储蓄、守护家庭每一笔钱，提供实用的理财方法与贴心管账服务。">
+<meta name="keywords" content="妈妈的户,家庭账户管理,家庭理财,妈妈管账,家庭储蓄规划">
+<meta name="author" content="妈妈的户">
+<link rel="canonical" href="https://www.mamadehu.example/">
+<meta property="og:title" content="妈妈的户_家庭账户管理_妈妈的户管家服务">
+<meta property="og:description" content="妈妈的户，专注家庭账户管理与家庭财务规划，帮助妈妈们理清收支、记录储蓄、守护家庭每一笔钱。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f6f6b;
+  --brand-dark:#1f4f4c;
+  --brand-light:#dff0ee;
+  --accent:#d9822b;
+  --accent-soft:#fbe8d4;
+  --ink:#1c2b2a;
+  --ink-soft:#4a5d5b;
+  --line:#d6e2e0;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,79,76,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{width:min(1120px,92%);margin-inline:auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,248,247,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.05em;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:.85rem;height:.85rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.94rem;}
+.nav a{position:relative;padding:.2rem 0;font-weight:600;color:var(--ink-soft);}
+.nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;
+  background:var(--accent);transition:right .25s ease;
+}
+.nav a:hover::after,.nav a:focus::after{right:0;}
+.nav a:hover{color:var(--brand-dark);}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:3.2rem 0 3.6rem;}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,var(--brand-light),transparent 55%),
+             radial-gradient(circle at 8% 90%,var(--accent-soft),transparent 50%);
+  z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;font-weight:700;
+  color:var(--brand-dark);background:var(--brand-light);border-radius:999px;
+  padding:.25rem .85rem;margin-bottom:1rem;
+}
+h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.35;margin:0 0 1rem;letter-spacing:.01em;}
+h1 em{font-style:normal;color:var(--brand);position:relative;}
+h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.05em;height:.32em;
+  background:var(--accent-soft);z-index:-1;border-radius:3px;
+}
+.hero p.lead{font-size:1.05rem;color:var(--ink-soft);margin:0 0 1.5rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:700;
+  font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px);box-shadow:0 10px 20px rgba(47,111,107,.28);}
+.btn-ghost{background:#fff;border-color:var(--brand);color:var(--brand-dark);}
+.btn-ghost:hover{background:var(--brand-light);color:var(--brand-dark);transform:translateY(-2px);}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff;}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-note{font-size:.82rem;color:var(--ink-soft);margin:.6rem 0 0;}
+
+/* sections */
+section{padding:3.4rem 0;}
+.section-head{max-width:720px;margin-bottom:2rem;}
+.section-head .tag{
+  color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.16em;
+  text-transform:uppercase;display:block;margin-bottom:.4rem;
+}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.4;margin:0 0 .7rem;}
+.section-head p{color:var(--ink-soft);margin:0;}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(31,79,76,.13);border-color:var(--brand);}
+.card .ico{
+  width:2.8rem;height:2.8rem;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;font-size:1.05rem;margin-bottom:1rem;
+}
+.card h3{margin:0 0 .5rem;font-size:1.08rem;}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+
+/* filter + articles */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:.88rem;font-weight:600;color:var(--ink-soft);cursor:pointer;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.search-row input{
+  flex:1 1 220px;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-light);}
+.empty-tip{color:var(--ink-soft);font-size:.92rem;padding:.8rem 0;display:none;}
+.article-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem;}
+.article{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.article:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(31,79,76,.12);}
+.article img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+.article-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.article-body .meta{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.08em;}
+.article-body h3{margin:0;font-size:1.02rem;line-height:1.5;}
+.article-body p{margin:0;font-size:.9rem;color:var(--ink-soft);flex:1;}
+.article-actions{
+  display:flex;gap:.6rem;align-items:center;border-top:1px dashed var(--line);
+  padding-top:.7rem;margin-top:.4rem;font-size:.85rem;
+}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .8rem;
+  font-family:inherit;font-size:.82rem;color:var(--ink-soft);cursor:pointer;transition:all .16s ease;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.mini-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#a45c14;}
+.mini-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;text-align:center;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1rem;box-shadow:var(--shadow);}
+.stat strong{display:block;font-size:1.7rem;color:var(--brand-dark);line-height:1.2;}
+.stat span{font-size:.86rem;color:var(--ink-soft);}
+
+/* steps */
+.steps{counter-reset:step;display:grid;gap:1rem;}
+.step{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:10px;padding:1.1rem 1.3rem;display:flex;gap:1rem;align-items:flex-start;
+  box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  flex:0 0 2.1rem;height:2.1rem;border-radius:50%;background:var(--brand-light);
+  color:var(--brand-dark);font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+.step h3{margin:0 0 .3rem;font-size:1rem;}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 1.2rem;
+  box-shadow:var(--shadow);transition:border-color .2s ease;
+}
+details[open]{border-color:var(--brand);}
+summary{
+  cursor:pointer;list-style:none;padding:1rem 0;font-weight:700;font-size:.98rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"＋";color:var(--brand);font-weight:800;transition:transform .2s ease;}
+details[open] summary::after{transform:rotate(45deg);content:"＋";}
+details p{margin:0 0 1.1rem;color:var(--ink-soft);font-size:.93rem;}
+
+/* subscribe */
+.subscribe{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:var(--radius);padding:2.4rem;text-align:center;
+  box-shadow:0 16px 36px rgba(31,79,76,.22);
+}
+.subscribe h2{color:#fff;}
+.subscribe p{color:#d9ecea;max-width:600px;margin:0 auto 1.4rem;}
+.subscribe form{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;}
+.subscribe input{
+  flex:0 1 280px;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:.95rem;
+}
+.subscribe input::placeholder{color:#c8e0de;}
+.subscribe input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.2);}
+.subscribe .btn-primary{background:#fff;color:var(--brand-dark);}
+.subscribe .btn-primary:hover{background:var(--accent-soft);color:#8a4a0f;}
+.form-msg{font-size:.88rem;color:#ffe2c2;min-height:1.4em;margin-top:.7rem;}
+
+/* footer */
+.site-footer{background:#162422;color:#c7d8d6;padding:2.4rem 0 1.6rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+.site-footer a{color:#c7d8d6;}
+.site-footer a:hover{color:var(--accent);}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;font-size:.82rem;color:#8fa8a5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+
+/* toast & back to top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s ease;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#backTop{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:2.7rem;height:2.7rem;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-dark);font-size:1rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .2s ease;z-index:60;
+}
+#backTop.show{opacity:1;pointer-events:auto;}
+#backTop:hover{transform:translateY(-3px);}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero{padding:2.4rem 0 2.8rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    display:none;padding:.6rem 0;
+  }
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;gap:0;padding:0 6%;}
+  .nav li{padding:.55rem 0;border-bottom:1px solid var(--line);}
+  .nav li:last-child{border-bottom:none;}
+  section{padding:2.4rem 0;}
+  .subscribe{padding:1.6rem 1.1rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem;}
+  .step{flex-direction:row;}
+}
+@media (max-width:480px){
+  .hero-actions{flex-direction:column;}
+  .btn{text-align:center;}
+  .search-row{flex-direction:column;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"妈妈的户",
+  "url":"https://www.mamadehu.example/",
+  "description":"妈妈的户，专注家庭账户管理与家庭财务规划，帮助妈妈们理清收支、记录储蓄、守护家庭每一笔钱。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"妈妈的户",
+    "slogan":"让家里的每一笔钱都有迹可循"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.mamadehu.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo" aria-label="妈妈的户">妈妈的户</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#service">服务内容</a></li>
+        <li><a href="#stories">管账笔记</a></li>
+        <li><a href="#method">三步理账</a></li>
+        <li><a href="#data">家庭数据</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">家庭账户管理 · 妈妈的户</span>
+        <h1>把家里的钱，交给一份<em>清楚明白</em>的账</h1>
+        <p class="lead">妈妈的户，是一套为家庭日常打造账户管理方式。从每月收支到孩子教育金、父母养老储备，每一笔进出都有记录、有分类、有商量。妈妈管账不必再靠记忆和猜测，一张表就能看清家庭的底气和下一步方向。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#stories">看看管账笔记</a>
+          <a class="btn btn-ghost" href="#service">了解服务</a>
+        </div>
+        <p class="hero-note">已陪伴 12,600 多个家庭完成账户梳理，平均每月省下 11% 的隐形支出。</p>
+      </div>
+      <div class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1508385082359-f38ae991e8f2?auto=format&fit=crop&w=900&q=80" alt="妈妈在桌前整理家庭账户记录本与账单" loading="lazy" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Service</span>
+        <h2>妈妈的户能帮家庭解决什么</h2>
+        <p>家里的账户散落在七八张卡、三四个支付软件和无数张纸条上，收入、支出、储蓄各走各路。妈妈的户把它们收拢成一张清晰的表，让家庭理财回到简单、可执行的轨道。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico" aria-hidden="true">账</div>
+          <h3>家庭收支分类</h3>
+          <p>按吃、住、行、教育、医疗、人情六大类划分家庭开销，自动生成月度对比，哪一类悄悄涨了，一眼就能看出来。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">储</div>
+          <h3>储蓄目标追踪</h3>
+          <p>为旅行、装修、孩子学费分别设立储蓄格子，按月存入，进度条实时更新，让存钱变成全家看得见的共同目标。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">议</div>
+          <h3>家庭财务例会</h3>
+          <p>提供一页纸的月度例会模板，夫妻二人半小时对完账，把预算、计划、大额支出说清楚，减少无谓的争论。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">险</div>
+          <h3>风险与备用金</h3>
+          <p>帮家庭算出三到六个月的生活备用金，梳理保险与应急资金的边界，避免一场意外打乱整个家庭账户。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">教</div>
+          <h3>亲子财商陪伴</h3>
+          <p>用零花钱记录表和储蓄罐玩法，让孩子参与家庭账户的一小部分，懂得钱从哪里来、可以怎么用。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">省</div>
+          <h3>订阅与账单提醒</h3>
+          <p>集中整理水电、宽带、会员、保险等固定扣费项目，标记可优化项，帮家庭把睡着的小额支出叫醒。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Notes</span>
+        <h2>妈妈的户 · 家庭管账笔记</h2>
+        <p>来自不同家庭的真实做法与思路整理，点击标签筛选，或直接输入关键词查找。内容围绕家庭账户、储蓄与预算展开，供妈妈们参考借鉴。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="搜索管账笔记，例如：教育金、备用金、预算" aria-label="搜索管账笔记">
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="标签筛选">
+        <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="预算" aria-pressed="false">预算</button>
+        <button class="chip" data-tag="储蓄" aria-pressed="false">储蓄</button>
+        <button class="chip" data-tag="教育" aria-pressed="false">教育</button>
+        <button class="chip" data-tag="应急" aria-pressed="false">应急</button>
+      </div>
+
+      <div class="article-list" id="articleList">
+        <article class="article" data-tags="预算">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="家庭月度预算表与计算器摆放在桌面" loading="lazy" width="700" height="438">
+          <div class="article-body">
+            <span class="meta">预算 · 8 分钟阅读</span>
+            <h3>一张月预算表，让家庭开销不再糊涂</h3>
+            <p>很多家庭并不知道自己每月在零食和临时外卖上花了多少。本文用一个三栏法，把固定开销、弹性开销和储蓄额分开，月底一对照就明白问题出在哪。</p>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" data-liked="false">♥ 赞 <span class="like-count">46</span></button>
+              <button class="mini-btn save-btn" type="button" data-saved="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="储蓄">
+          <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=700&q=80" alt="储蓄罐与家庭储蓄计划卡片并排放置" loading="lazy" width="700" height="438">
+          <div class="article-body">
+            <span class="meta">储蓄 · 6 分钟阅读</span>
+            <h3>给孩子存教育金，先分清三个账户</h3>
+            <p>教育金不是一笔钱放在一个地方就好。把日常教育开销、升学储备和长期增值分成三个账户，投入节奏更容易坚持，遇到临时开支也不至于挪用。</p>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" data-liked="false">♥ 赞 <span class="like-count">38</span></button>
+              <button class="mini-btn save-btn" type="button" data-saved="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="应急">
+          <img src="https://images.unsplash.com/photo-1574607383476-f517f260d30b?auto=format&fit=crop&w=700&q=80" alt="标注应急备用金的家庭账本与封套" loading="lazy" width="700" height="438">
+          <div class="article-body">
+            <span class="meta">应急 · 7 分钟阅读</span>
+            <h3>家庭备用金到底该留多少</h3>
+            <p>三个月还是六个月，答案取决于家庭收入结构与刚性支出。这里给出一套简单算法：先算每月必付账单总额，再按收入来源数量调整倍数，让备用金既安心又不影响正常生活。</p>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" data-liked="false">♥ 赞 <span class="like-count">52</span></button>
+              <button class="mini-btn save-btn" type="button" data-saved="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="教育">
+          <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=700&q=80" alt="妈妈与孩子在桌边一起记录零花钱账目" loading="lazy" width="700" height="438">
+          <div class="article-body">
+            <span class="meta">教育 · 5 分钟阅读</span>
+            <h3>和孩子一起管一个“小户”</h3>
+            <p>给孩子一个小账户，让他自己记录买什么、还剩多少。父母不做评判，只在月底一起看看哪些花得值。这比讲一百遍道理更能建立正确的金钱观。</p>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" data-liked="false">♥ 赞 <span class="like-count">29</span></button>
+              <button class="mini-btn save-btn" type="button" data-saved="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="预算 储蓄">
+          <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=700&q=80" alt="家庭财务例会使用的笔记本和月度图表" loading="lazy" width="700" height="438">
+          <div class="article-body">
+            <span class="meta">预算 · 9 分钟阅读</span>
+            <h3>月底半小时，开一次家庭财务例会</h3>
+            <p>准备一杯茶，摊开上月的账，问三个问题：钱花得合理吗？储蓄到位了吗？下月有什么大额计划？固定下来之后，家里的财务沟通会顺畅很多。</p>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" data-liked="false">♥ 赞 <span class="like-count">61</span></button>
+              <button class="mini-btn save-btn" type="button" data-saved="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="应急 储蓄">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=80" alt="整理中的家庭账单与银行回单" loading="lazy" width="700" height="438">
+          <div class="article-body">
+            <span class="meta">应急 · 6 分钟阅读</span>
+            <h3>父母养老储备，从一张清单开始</h3>
+            <p>父母年纪渐长，医疗与照护支出需要提前规划。先列出父母现有的保障与收入，再判断家庭需要补的缺口，把远期储备切成可承担的小额月供。</p>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" data-liked="false">♥ 赞 <span class="like-count">44</span></button>
+              <button class="mini-btn save-btn" type="button" data-saved="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的笔记，换个关键词试试，或切换回“全部”。</p>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Method</span>
+        <h2>三步理账法，从混乱到清楚</h2>
+        <p>不需要复杂工具，一张纸、一个表格就能开始。妈妈的户把家庭账户整理拆成三个阶段，每一步都能在一周内完成。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>第一步：清点家底</h3>
+            <p>把家里所有账户列出来——工资卡、储蓄卡、支付软件余额、公积金、保险。写下每个账户的当前金额和用途，很多人做完这一步才第一次看清家庭真正的净资产。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>第二步：记录收支</h3>
+            <p>连续记录 30 天的家庭流水，只记金额和分类，不做评判。月底汇总后，固定开销与弹性开销自然分开，家庭预算的起点也就有了依据。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>第三步：设定目标</h3>
+            <p>根据剩余结余确定每月储蓄额，分配到备用金、教育金、养老储备等不同格子。目标不必很大，但一定要具体到金额和完成时间，方便每月对照。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Data</span>
+        <h2>家庭账户的一些数字</h2>
+        <p>以下数据来自妈妈的户家庭的匿名汇总，用于说明家庭账户管理带来的实际变化。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>12,600+</strong><span>参与账户梳理的家庭</span></div>
+        <div class="stat"><strong>11%</strong><span>月均减少的隐形支出</span></div>
+        <div class="stat"><strong>4.2 个</strong><span>每户平均整理的账户</span></div>
+        <div class="stat"><strong>92%</strong><span>坚持记录超过三个月</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>关于妈妈的户，你可能想知道</h2>
+        <p>整理了几个家庭在开始管账时最常问到的问题，点击展开查看。</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>记账需要每天花很多时间吗？</summary>
+          <p>不需要。大多数家庭用记账软件或一张表格，每天记录两三分钟即可；也有人选择每周统一补记。关键不是频率，而是分类稳定、月底能复盘。</p>
+        </details>
+        <details>
+          <summary>夫妻两人的钱要合在一起管吗？</summary>
+          <p>没有统一答案。常见做法是共同账户负责家庭公共开销，各自保留部分自由支配额度。妈妈作为主要记录者时，建议每月固定一次沟通，把账目透明化。</p>
+        </details>
+        <details>
+          <summary>家庭收入不高，还值得做账户管理吗？</summary>
+          <p>收入有限时更需要管理。清楚的账目能帮助家庭识别可以削减的支出，集中资源完成最关键的目标，例如备用金或孩子学费，而不是被零散消费拖住。</p>
+        </details>
+        <details>
+          <summary>备用金和教育金会冲突吗？</summary>
+          <p>建议优先准备三到六个月生活费的备用金，再开始长期教育金储备。两块资金分账户存放，避免临时急用时动到孩子的长期计划。</p>
+        </details>
+        <details>
+          <summary>如何让孩子参与家庭账户管理？</summary>
+          <p>可以从一份简单的零花钱记录开始，让孩子决定一部分小额支出，月底一起回顾。参与感比金额大小更重要，孩子也能理解家庭开支并非随意。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="subscribe">
+        <h2>订阅家庭管账月报</h2>
+        <p>每月一封，包含一份家庭预算模板、一个储蓄小方法，以及来自其他妈妈的真实经验。不打扰，随时可退。</p>
+        <form id="subscribeForm" novalidate>
+          <input type="email" id="emailInput" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>妈妈的户</h3>
+        <p>专注家庭账户管理与家庭财务规划，帮助妈妈理清收支、记录储蓄、守护家庭每一笔钱，让家庭理财回到简单可执行的状态。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#service">服务内容</a></li>
+          <li><a href="#stories">管账笔记</a></li>
+          <li><a href="#method">三步理账</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>邮箱：hello@mamadehu.example</li>
+          <li>工作时间：周一至周六 9:00–18:00</li>
+          <li>地址：城市家庭服务中心 3 层</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 妈妈的户 · 家庭账户管理服务</span>
+      <span>本站内容仅供家庭财务参考，具体决策请结合自身情况。</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 标签筛选 + 搜索
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var input = document.getElementById('searchInput');
+  var articles = Array.prototype.slice.call(document.querySelectorAll('.article'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var visible = 0;
+    articles.forEach(function(art){
+      var tags = (art.getAttribute('data-tags') || '').split(/\s+/);
+      var tagOk = currentTag === 'all' || tags.indexOf(currentTag) > -1;
+      var text = art.textContent.toLowerCase();
+      var qOk = q === '' || text.indexOf(q) > -1;
+      var show = tagOk && qOk;
+      art.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+
+  // 点赞 / 收藏 / 复制
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var num = parseInt(countEl.textContent, 10);
+      var liked = btn.getAttribute('data-liked') === 'true';
+      if(liked){
+        btn.setAttribute('data-liked','false');
+        btn.classList.remove('liked');
+        countEl.textContent = num - 1;
+      }else{
+        btn.setAttribute('data-liked','true');
+        btn.classList.add('liked');
+        countEl.textContent = num + 1;
+        showToast('感谢点赞，已收录你的喜欢');
+      }
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('data-saved') === 'true';
+      if(saved){
+        btn.setAttribute('data-saved','false');
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.setAttribute('data-saved','true');
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏，稍后可在个人列表查看');
+      }
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var article = btn.closest('.article');
+      var title = article.querySelector('h3').textContent;
+      var link = location.href.split('#')[0] + '#stories';
+      var text = title + ' - ' + link;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('链接已复制，可以分享给家人');
+        }).catch(function(){
+          showToast('已准备好链接：' + link);
+        });
+      }else{
+        showToast('链接：' + link);
+      }
+    });
+  });
+
+  // 订阅表单
+  var form = document.getElementById('subscribeForm');
+  var email = document.getElementById('emailInput');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = (email.value || '').trim();
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!re.test(val)){
+      formMsg.textContent = '请填写正确的邮箱地址，例如 name@example.com';
+      email.focus();
+      return;
+    }
+    formMsg.textContent = '订阅成功！下月月报将发送到 ' + val + '，感谢加入家庭管账计划。';
+    email.value = '';
+    showToast('订阅成功，欢迎加入家庭管账计划');
+  });
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else{ backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
